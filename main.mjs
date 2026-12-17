@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 
 function dedupe(text) {
+  // Whole-line comparison, first occurrence wins, header kept.
   const lines = text.split('\n');
   if (lines.length && lines[lines.length - 1] === '') lines.pop();
   if (!lines.length) return '';
@@ -23,6 +24,7 @@ function dedupe(text) {
   return out.join('\n') + '\n';
 }
 
+// Harness layout: every /input/<id>.in becomes /output/<id>.out.
 const inDir = '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 if (existsSync(inDir)) {
